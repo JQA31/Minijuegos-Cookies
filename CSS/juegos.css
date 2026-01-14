@@ -1,0 +1,202 @@
+/* CSS específico para la página de Juegos */
+:root{
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --accent: orange; /* azul moderado */
+    --muted: #6b7280;
+    --border: #e6e9ef;
+}
+
+body.games-page{
+    font-family: BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: var(--bg);
+    color: #111827;
+    margin: 0;
+    padding: 2rem 1rem;
+}
+
+.container{
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.container a{
+    text-decoration: none;
+    color: black;
+}
+
+.page-title,h1{
+    font-size: 2rem;
+    color: var(--accent);
+    margin: 0 0 1rem 0;
+    text-align: center;
+}
+
+/* Grid container for the games */
+.games-list, .games-grid{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+/* Each card uses its own internal grid so the genre stays at the bottom */
+.game-card{
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.03);
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.game-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(16,24,40,0.08);
+}
+
+.game-title{
+    font-size: 1.05rem;
+    margin: 0 0 .35rem 0;
+}
+
+.game-genre{
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    align-self: end; /* push genre to the bottom of the card */
+}
+
+.no-games{
+    text-align: center;
+    color: var(--muted);
+    padding: 1rem 0;
+}
+
+/* Responsivo */
+@media (max-width: 480px){
+    .page-title{ font-size: 1.25rem; }
+}
+
+/* Estilos para la página del MiniJuego */
+.mini-card{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 680px;
+    margin: 1.5rem auto;
+    box-shadow: 0 6px 18px rgba(16,24,40,0.06);
+    display: grid;
+    gap: .75rem;
+}
+
+.mini-title{
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin: 0;
+}
+
+.mini-genre, .mini-id{
+    margin: 0;
+    color: var(--muted);
+    font-size: .98rem;
+}
+
+.controls{
+    display: flex;
+    gap: .75rem;
+    margin-top: .75rem;
+}
+
+.play-btn{
+    background: var(--accent);
+    color: white;
+    padding: .6rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    margin: 0 auto;
+    box-shadow: 0 6px 14px rgba(37,99,235,0.12);
+}
+
+.play-btn:hover{ transform: translateY(-2px); }
+
+.back-link{
+    align-items: center;
+    color: var(--muted);
+    text-decoration: none;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    margin: 0 auto;
+}
+
+.back-link:hover{ border-color: var(--border); }
+
+/* Ajustes responsivos */
+@media (max-width: 520px){
+    .mini-card{ padding: 1rem; margin: 1rem; }
+    .play-btn{ padding: .5rem .8rem; }
+}
+
+/* Panel de "Últimos jugados" - diseño en grid */
+.recently-played{
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+}
+
+.recently-played h3{
+    margin: 0 0 .5rem 0;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.recently-played ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: .5rem;
+}
+
+.recently-played li{
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .5rem .6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    font-size: .95rem;
+    transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.recently-played a{
+    color: var(--accent);
+    text-decoration: none;
+    display: block;
+    width: 100%;
+}
+
+.recently-played li:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(16,24,40,0.06);
+}
+
+@media (max-width: 480px){
+    .recently-played ul{ grid-template-columns: 1fr; }
+}
